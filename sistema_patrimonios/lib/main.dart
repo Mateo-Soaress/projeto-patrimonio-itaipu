@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:sistema_patrimonios/views/home.dart';
+import 'package:sistema_patrimonios/views/home_page.dart';
 
 void main() {
   runApp(const MainApp());

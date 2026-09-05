@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:sistema_patrimonios/views/settings_page.dart';
 
 class HomePage extends StatelessWidget {
   const HomePage({super.key});
@@ -8,7 +9,15 @@ class HomePage extends StatelessWidget {
     return Scaffold(
       appBar: AppBar(
         title: Text('Centro de Ações'),
-        leading: IconButton(onPressed: () => {}, icon: Icon(Icons.settings)),
+        leading: IconButton(
+          onPressed: () {
+            Navigator.push(
+              context,
+              MaterialPageRoute(builder: ((context) => SettingsPage())),
+            );
+          },
+          icon: Icon(Icons.settings),
+        ),
         centerTitle: true,
         backgroundColor: Theme.of(context).colorScheme.primaryContainer,
       ),
@@ -74,19 +83,15 @@ class _StandardButtonState extends State<StandardButton> {
         label: Text(
           widget.label,
           style: TextStyle(
-            color: Theme.of(context).colorScheme.onPrimaryFixedVariant,
+            color: Theme.of(context).colorScheme.onInverseSurface,
           ),
         ),
         icon: Icon(widget.icon),
-        style: ButtonStyle(
-          backgroundColor: WidgetStatePropertyAll(
-            Theme.of(context).colorScheme.primaryFixedDim,
-          ),
-          fixedSize: WidgetStatePropertyAll(Size(170, 45)),
-          iconSize: WidgetStatePropertyAll(25),
-          iconColor: WidgetStatePropertyAll(
-            Theme.of(context).colorScheme.onPrimaryFixed,
-          ),
+        style: TextButton.styleFrom(
+          backgroundColor: Theme.of(context).colorScheme.surfaceTint,
+          fixedSize: Size(170, 45),
+          iconSize: 25,
+          iconColor: Theme.of(context).colorScheme.onPrimaryFixed,
           alignment: Alignment.centerLeft,
         ),
       ),
