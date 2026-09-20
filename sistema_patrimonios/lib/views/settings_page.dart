@@ -5,17 +5,19 @@ class SettingsPage extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final ColorScheme colorScheme = Theme.of(context).colorScheme;
+    final TextTheme textTheme = Theme.of(context).textTheme;
+
     return Scaffold(
       appBar: AppBar(
-        title: Text('Configurações'),
+        title: Text('Configurações', style: textTheme.titleLarge),
         leading: IconButton(
           onPressed: () {
             Navigator.pop(context);
           },
           icon: Icon(Icons.arrow_back_ios_rounded),
         ),
-        centerTitle: true,
-        backgroundColor: Theme.of(context).colorScheme.primaryContainer,
+        backgroundColor: colorScheme.surfaceTint,
       ),
       body: Column(
         children: [
@@ -37,7 +39,7 @@ class SettingsPage extends StatelessWidget {
           SettingsButton(label: "Sobre", onPressed: () {}, icon: Icons.info),
         ],
       ),
-      backgroundColor: Theme.of(context).colorScheme.surfaceContainer,
+      backgroundColor: colorScheme.surfaceContainer,
     );
   }
 }
@@ -56,23 +58,18 @@ class SettingsButton extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final ColorScheme colorScheme = Theme.of(context).colorScheme;
+
     return Container(
       margin: EdgeInsets.only(top: 16),
       child: TextButton.icon(
         onPressed: onPressed,
-        label: Text(
-          label,
-          style: TextStyle(
-            fontSize: 15,
-            color: Theme.of(context).colorScheme.onSurface,
-            fontWeight: FontWeight.bold,
-          ),
-        ),
+        label: Text(label, style: Theme.of(context).textTheme.labelSmall),
         icon: Icon(icon),
         style: TextButton.styleFrom(
           fixedSize: Size(MediaQuery.sizeOf(context).width, 60),
           iconSize: 30,
-          iconColor: Theme.of(context).colorScheme.onPrimaryFixed,
+          iconColor: colorScheme.onPrimaryFixed,
           alignment: Alignment.centerLeft,
           side: BorderSide(width: 2),
           padding: EdgeInsetsGeometry.all(12),

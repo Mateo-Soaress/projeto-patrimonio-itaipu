@@ -13,7 +13,22 @@ class MainApp extends StatelessWidget {
     return MaterialApp(
       title: 'Flutter Demo',
       theme: ThemeData(
-        colorScheme: .fromSeed(seedColor: Colors.lightGreenAccent.shade700),
+        colorScheme: .fromSeed(seedColor: Colors.lightGreenAccent),
+        appBarTheme: AppBarTheme(centerTitle: true),
+        textTheme: TextTheme(
+          titleLarge: TextStyle(
+            color: Theme.of(context).colorScheme.onInverseSurface,
+            fontSize: 25,
+          ),
+          titleMedium: TextStyle(fontSize: 30, fontWeight: FontWeight.normal),
+          bodyMedium: TextStyle(fontSize: 20),
+          labelSmall: TextStyle(
+            fontSize: 15,
+            color: Theme.of(context).colorScheme.onSurface,
+            fontWeight: FontWeight.bold,
+          ),
+          labelMedium: TextStyle(fontSize: 15, fontWeight: FontWeight.normal),
+        ),
       ),
       home: HomePage(),
     );

@@ -1,14 +1,18 @@
 import 'package:flutter/material.dart';
 import 'package:sistema_patrimonios/views/settings_page.dart';
+import 'package:sistema_patrimonios/views/uorg_page.dart';
 
 class HomePage extends StatelessWidget {
   const HomePage({super.key});
 
   @override
   Widget build(BuildContext context) {
+    final ColorScheme colorScheme = Theme.of(context).colorScheme;
+    final TextTheme textTheme = Theme.of(context).textTheme;
+
     return Scaffold(
       appBar: AppBar(
-        title: Text('Centro de Ações'),
+        title: Text('Centro de Ações', style: textTheme.titleLarge),
         leading: IconButton(
           onPressed: () {
             Navigator.push(
@@ -18,15 +22,14 @@ class HomePage extends StatelessWidget {
           },
           icon: Icon(Icons.settings),
         ),
-        centerTitle: true,
-        backgroundColor: Theme.of(context).colorScheme.primaryContainer,
+        backgroundColor: colorScheme.surfaceTint,
       ),
       body: Center(
         child: Column(
           children: [
             Padding(
-              padding: const EdgeInsets.all(12),
-              child: Text('[Nome do Sistema]', style: TextStyle(fontSize: 30)),
+              padding: const EdgeInsets.only(top: 24),
+              child: Text('[Nome do Sistema]', style: textTheme.titleMedium),
             ),
             Expanded(
               child: Column(
@@ -35,7 +38,7 @@ class HomePage extends StatelessWidget {
                   StandardButton(
                     label: "Coletar",
                     icon: Icons.document_scanner,
-                    destiny: HomePage(),
+                    destiny: UorgPage(),
                   ),
                   StandardButton(
                     label: "Carregar Arquivo",
@@ -67,7 +70,7 @@ class StandardButton extends StatefulWidget {
 
   final String label;
   final IconData icon;
-  final Object destiny;
+  final Widget destiny;
 
   @override
   State<StandardButton> createState() => _StandardButtonState();
@@ -76,22 +79,35 @@ class StandardButton extends StatefulWidget {
 class _StandardButtonState extends State<StandardButton> {
   @override
   Widget build(BuildContext context) {
+    final ColorScheme colorScheme = Theme.of(context).colorScheme;
+
     return Container(
-      margin: EdgeInsets.all(10),
+      margin: EdgeInsets.all(16),
       child: TextButton.icon(
-        onPressed: () => {},
-        label: Text(
-          widget.label,
-          style: TextStyle(
-            color: Theme.of(context).colorScheme.onInverseSurface,
+        onPressed: () {
+          Navigator.push(
+            context,
+            MaterialPageRoute(builder: ((context) => widget.destiny)),
+          );
+        },
+        label: Center(
+          child: Text(
+            widget.label,
+            style: TextStyle(
+              color: colorScheme.onInverseSurface,
+              fontSize: MediaQuery.sizeOf(context).height * 0.02,
+            ),
           ),
         ),
         icon: Icon(widget.icon),
         style: TextButton.styleFrom(
-          backgroundColor: Theme.of(context).colorScheme.surfaceTint,
-          fixedSize: Size(170, 45),
-          iconSize: 25,
-          iconColor: Theme.of(context).colorScheme.onPrimaryFixed,
+          backgroundColor: colorScheme.surfaceTint,
+          fixedSize: Size(
+            MediaQuery.sizeOf(context).width * 0.6,
+            MediaQuery.sizeOf(context).height * 0.07,
+          ),
+          iconSize: MediaQuery.sizeOf(context).height * 0.035,
+          iconColor: colorScheme.onPrimaryFixed,
           alignment: Alignment.centerLeft,
         ),
       ),
