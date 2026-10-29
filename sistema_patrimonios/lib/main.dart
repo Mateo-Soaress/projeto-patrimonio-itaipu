@@ -14,7 +14,7 @@ class MainApp extends StatelessWidget {
       title: 'Flutter Demo',
       theme: ThemeData(
         colorScheme: .fromSeed(seedColor: Colors.lightGreenAccent),
-        appBarTheme: AppBarTheme(centerTitle: true),
+        appBarTheme: AppBarTheme(centerTitle: true,),
         textTheme: TextTheme(
           titleLarge: TextStyle(
             color: Theme.of(context).colorScheme.onInverseSurface,

@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:sistema_patrimonios/models/Uorg.dart';
+import 'package:sistema_patrimonios/views/scan_page.dart';
 
 class UorgPage extends StatelessWidget {
   UorgPage({super.key});
@@ -28,10 +29,11 @@ class UorgPage extends StatelessWidget {
       body: Padding(
         padding: EdgeInsets.all(16),
         child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
+          crossAxisAlignment: CrossAxisAlignment.end,
           children: [
-            Padding(
+            Container(
               padding: const EdgeInsets.symmetric(vertical: 16.0),
+              margin: EdgeInsets.only(right: MediaQuery.sizeOf(context).width * 0.65),
               child: Text("Selecione a UORG:", style: textTheme.bodyMedium),
             ),
             Expanded(
@@ -41,6 +43,7 @@ class UorgPage extends StatelessWidget {
                 itemBuilder: (context, index) => UorgCard(uorg: _uorgs[index]),
               ),
             ),
+            SimpleButton(label: "Avançar", destiny: ScanPage())
           ],
         ),
       ),
@@ -89,6 +92,55 @@ class UorgCard extends StatelessWidget {
             ],
           ),
         ],
+      ),
+    );
+  }
+}
+
+class SimpleButton extends StatefulWidget {
+  const SimpleButton({
+    super.key,
+    required this.label,    
+    required this.destiny,
+  });
+
+  final String label;  
+  final Widget destiny;
+
+  @override
+  State<SimpleButton> createState() => _SimpleButtonState();
+}
+
+class _SimpleButtonState extends State<SimpleButton> {
+  @override
+  Widget build(BuildContext context) {
+    final ColorScheme colorScheme = Theme.of(context).colorScheme;
+
+    return Container(
+      margin: EdgeInsets.all(16),
+      child: TextButton.icon(
+        onPressed: () {
+          Navigator.push(
+            context,
+            MaterialPageRoute(builder: ((context) => widget.destiny)),
+          );
+        },
+        label: Center(
+          child: Text(
+            widget.label,
+            style: TextStyle(
+              color: colorScheme.onInverseSurface,
+              fontSize: MediaQuery.sizeOf(context).height * 0.02,
+            ),
+          ),
+        ),
+        style: TextButton.styleFrom(
+          backgroundColor: colorScheme.surfaceTint,
+          fixedSize: Size(
+            MediaQuery.sizeOf(context).width * 0.4,
+            MediaQuery.sizeOf(context).height * 0.04,
+          ),
+        ),
       ),
     );
   }
