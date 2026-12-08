@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:sistema_patrimonios/views/home_page.dart';
 
 void main() {
@@ -14,7 +14,12 @@ class MainApp extends StatelessWidget {
       title: 'Flutter Demo',
       theme: ThemeData(
         colorScheme: .fromSeed(seedColor: Colors.lightGreenAccent),
-        appBarTheme: AppBarTheme(centerTitle: true,),
+        appBarTheme: AppBarTheme(
+          centerTitle: true,
+          backgroundColor: ColorScheme.fromSeed(
+            seedColor: Colors.lightGreenAccent,
+          ).surfaceTint,
+        ),
         textTheme: TextTheme(
           titleLarge: TextStyle(
             color: Theme.of(context).colorScheme.onInverseSurface,

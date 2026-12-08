@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:sistema_patrimonios/models/Item.dart';
 import 'package:sistema_patrimonios/views/collected_items_page.dart';
 import 'package:sistema_patrimonios/views/divergence_form_page.dart';
@@ -11,7 +11,7 @@ class ScanPage extends StatelessWidget {
   final Item item = Item(
     numero: 1000,
     descricao: "Mouse sem fio recarregável",
-    situacao: "Bom",
+    situacao: "Recuperável",
     localizacao: "localizacao",
   );
 
@@ -27,16 +27,7 @@ class ScanPage extends StatelessWidget {
     final TextTheme textTheme = Theme.of(context).textTheme;
 
     return Scaffold(
-      appBar: AppBar(
-        title: Text('Coletar', style: textTheme.titleLarge),
-        leading: IconButton(
-          onPressed: () {
-            Navigator.pop(context);
-          },
-          icon: Icon(Icons.arrow_back_ios_new_rounded),
-        ),
-        backgroundColor: Theme.of(context).colorScheme.surfaceTint,
-      ),
+      appBar: AppBar(title: Text('Coletar', style: textTheme.titleLarge)),
       body: Center(
         child: Column(
           mainAxisAlignment: MainAxisAlignment.spaceBetween,
@@ -54,7 +45,7 @@ class ScanPage extends StatelessWidget {
                     key: _formKey,
                     child: Column(
                       children: [
-                        TextInput(
+                        NumberInput(
                           label: "Digite o número do patrimônio",
                           controller: _patrimonioController,
                           validator: (value) {
@@ -86,8 +77,8 @@ class ScanPage extends StatelessWidget {
   }
 }
 
-class TextInput extends StatelessWidget {
-  const TextInput({
+class NumberInput extends StatelessWidget {
+  const NumberInput({
     super.key,
     required this.label,
     required this.controller,
@@ -108,6 +99,7 @@ class TextInput extends StatelessWidget {
       ),
       width: MediaQuery.sizeOf(context).width * 0.6,
       child: TextFormField(
+        keyboardType: TextInputType.number,
         controller: controller,
         validator: validator,
         decoration: InputDecoration(

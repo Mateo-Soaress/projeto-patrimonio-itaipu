@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:sistema_patrimonios/models/Uorg.dart';
 import 'package:sistema_patrimonios/views/scan_page.dart';
 
@@ -12,20 +12,10 @@ class UorgPage extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final ColorScheme colorScheme = Theme.of(context).colorScheme;
     final TextTheme textTheme = Theme.of(context).textTheme;
 
     return Scaffold(
-      appBar: AppBar(
-        title: Text('Coleta', style: textTheme.titleLarge),
-        leading: IconButton(
-          onPressed: () {
-            Navigator.pop(context);
-          },
-          icon: Icon(Icons.arrow_back_ios_new_rounded),
-        ),
-        backgroundColor: colorScheme.surfaceTint,
-      ),
+      appBar: AppBar(title: Text('Coleta', style: textTheme.titleLarge)),
       body: Padding(
         padding: EdgeInsets.all(16),
         child: Column(
@@ -33,7 +23,9 @@ class UorgPage extends StatelessWidget {
           children: [
             Container(
               padding: const EdgeInsets.symmetric(vertical: 16.0),
-              margin: EdgeInsets.only(right: MediaQuery.sizeOf(context).width * 0.65),
+              margin: EdgeInsets.only(
+                right: MediaQuery.sizeOf(context).width * 0.65,
+              ),
               child: Text("Selecione a UORG:", style: textTheme.bodyMedium),
             ),
             Expanded(
@@ -43,7 +35,7 @@ class UorgPage extends StatelessWidget {
                 itemBuilder: (context, index) => UorgCard(uorg: _uorgs[index]),
               ),
             ),
-            SimpleButton(label: "Avançar", destiny: ScanPage())
+            SimpleButton(label: "Avançar", destiny: ScanPage()),
           ],
         ),
       ),
@@ -98,13 +90,9 @@ class UorgCard extends StatelessWidget {
 }
 
 class SimpleButton extends StatefulWidget {
-  const SimpleButton({
-    super.key,
-    required this.label,    
-    required this.destiny,
-  });
+  const SimpleButton({super.key, required this.label, required this.destiny});
 
-  final String label;  
+  final String label;
   final Widget destiny;
 
   @override

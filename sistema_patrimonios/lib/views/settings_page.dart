@@ -1,4 +1,5 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
+import 'package:sistema_patrimonios/views/info_page.dart';
 
 class SettingsPage extends StatelessWidget {
   const SettingsPage({super.key});
@@ -9,16 +10,7 @@ class SettingsPage extends StatelessWidget {
     final TextTheme textTheme = Theme.of(context).textTheme;
 
     return Scaffold(
-      appBar: AppBar(
-        title: Text('Configurações', style: textTheme.titleLarge),
-        leading: IconButton(
-          onPressed: () {
-            Navigator.pop(context);
-          },
-          icon: Icon(Icons.arrow_back_ios_rounded),
-        ),
-        backgroundColor: colorScheme.surfaceTint,
-      ),
+      appBar: AppBar(title: Text('Configurações', style: textTheme.titleLarge)),
       body: Column(
         children: [
           SettingsButton(
@@ -36,7 +28,16 @@ class SettingsPage extends StatelessWidget {
             onPressed: () {},
             icon: Icons.folder,
           ),
-          SettingsButton(label: "Sobre", onPressed: () {}, icon: Icons.info),
+          SettingsButton(
+            label: "Sobre",
+            onPressed: () {
+              Navigator.push(
+                context,
+                MaterialPageRoute(builder: ((context) => InfoPage())),
+              );
+            },
+            icon: Icons.info,
+          ),
         ],
       ),
       backgroundColor: colorScheme.surfaceContainer,

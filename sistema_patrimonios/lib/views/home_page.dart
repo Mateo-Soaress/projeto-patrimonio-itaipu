@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:sistema_patrimonios/views/settings_page.dart';
 import 'package:sistema_patrimonios/views/uorg_page.dart';
 
@@ -22,38 +22,42 @@ class HomePage extends StatelessWidget {
           },
           icon: Icon(Icons.settings),
         ),
-        backgroundColor: colorScheme.surfaceTint,
       ),
       body: Center(
-        child: Column(
-          children: [
-            Padding(
-              padding: const EdgeInsets.only(top: 24),
-              child: Text('[Nome do Sistema]', style: textTheme.titleMedium),
-            ),
-            Expanded(
-              child: Column(
-                mainAxisAlignment: MainAxisAlignment.center,
-                children: [
-                  StandardButton(
-                    label: "Coletar",
-                    icon: Icons.document_scanner,
-                    destiny: UorgPage(),
-                  ),
-                  StandardButton(
-                    label: "Carregar Arquivo",
-                    icon: Icons.file_open_rounded,
-                    destiny: HomePage(),
-                  ),
-                  StandardButton(
-                    label: "Gerar Arquivo",
-                    icon: Icons.file_download_outlined,
-                    destiny: HomePage(),
-                  ),
-                ],
+        child: Padding(
+          padding: const EdgeInsets.only(top: 24, bottom: 24),
+          child: Column(
+            children: [
+              Text('[Nome do Sistema]', style: textTheme.titleMedium),
+              Expanded(
+                child: Column(
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  children: [
+                    StandardButton(
+                      label: "Coletar",
+                      icon: Icons.document_scanner,
+                      destiny: UorgPage(),
+                    ),
+                    StandardButton(
+                      label: "Carregar Arquivo",
+                      icon: Icons.file_open_rounded,
+                      destiny: HomePage(),
+                    ),
+                    StandardButton(
+                      label: "Gerar Arquivo",
+                      icon: Icons.file_download_outlined,
+                      destiny: HomePage(),
+                    ),
+                  ],
+                ),
               ),
-            ),
-          ],
+              Image.asset(
+                'assets/brands/reitoria-horizontal-1.png',
+                alignment: Alignment.bottomCenter,
+                width: MediaQuery.sizeOf(context).width * 0.35,
+              ),
+            ],
+          ),
         ),
       ),
     );
