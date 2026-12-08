@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:sistema_patrimonios/models/Item.dart';
 import 'package:sistema_patrimonios/views/item_page.dart';
 
@@ -26,13 +26,6 @@ class CollectedItemsPage extends StatelessWidget {
     return Scaffold(
       appBar: AppBar(
         title: Text('Itens Coletados', style: textTheme.titleLarge),
-        leading: IconButton(
-          onPressed: () {
-            Navigator.pop(context);
-          },
-          icon: Icon(Icons.arrow_back_ios_new_rounded),
-        ),
-        backgroundColor: Theme.of(context).colorScheme.surfaceTint,
       ),
       body: ListView.builder(
         scrollDirection: Axis.vertical,
@@ -44,18 +37,26 @@ class CollectedItemsPage extends StatelessWidget {
 }
 
 class ItemCard extends StatelessWidget {
-  const ItemCard({super.key, required this.item, this.hideInfo = true});
+  const ItemCard({
+    super.key,
+    required this.item,
+    this.hideInfo = true,
+    this.enabled = true,
+  });
   final Item item;
   final bool hideInfo;
+  final bool enabled;
 
   @override
   Widget build(BuildContext context) {
     return GestureDetector(
       onTap: () {
-        Navigator.push(
-          context,
-          MaterialPageRoute(builder: ((context) => ItemPage(item: item))),
-        );
+        enabled
+            ? Navigator.push(
+                context,
+                MaterialPageRoute(builder: ((context) => ItemPage(item: item))),
+              )
+            : null;
       },
       child: Container(
         margin: EdgeInsets.symmetric(horizontal: 16, vertical: 8),
